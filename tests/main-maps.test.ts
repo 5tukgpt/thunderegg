@@ -115,7 +115,7 @@ describe("verify a map's signature", () => {
     b = await bootPlugin(ThundereggPlugin);
     const { file, fingerprint } = signedMap("Maps", "good");
     await b.plugin.verifyMapFile(file);
-    expect(last()).toBe(`✅ Signature valid — authored by key ${fingerprint} (ed25519).`);
+    expect(last()).toBe(`✅ Signature valid — unchanged since it was signed by key ${fingerprint} (ed25519). This does not show who holds that key.`);
   });
   it("rejects a map changed after signing", async () => {
     b = await bootPlugin(ThundereggPlugin);

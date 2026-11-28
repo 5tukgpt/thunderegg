@@ -410,7 +410,7 @@ export class ConfirmForkModal extends Modal {
     contentEl.createEl("h2", { text: "Fork unverified map?" });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `This map's authorship could not be verified: ${this.problem}. Fork it only if you trust where it came from.`,
+      text: `This map's signature could not be verified: ${this.problem}. Fork it only if you trust where it came from.`,
     });
     new Setting(contentEl)
       .addButton((b) => b.setButtonText("Cancel").onClick(() => this.close()))
