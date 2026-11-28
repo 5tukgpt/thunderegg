@@ -2,10 +2,10 @@
 
 Convert any attachment in your vault — PDF, Word, Excel, PowerPoint, email, image, **even meeting recordings (transcribed on-device)** — to clean Markdown **with YAML frontmatter**, 100% on your Mac. Plus the **Refinery**: track note maturity, discover connections, and surface hub notes automatically.
 
-> **The plugin is free and MIT-licensed. The app it drives is not.** Thunderegg for macOS is
-> **converting is free and unlimited.** Thunderegg Pro — recording meetings, transcription and the
-> AI write-up — is **$19.95, once**, no subscription and no account. This
-> plugin is the Obsidian half; the Thunderegg app does the converting, and it is what you buy.
+> **The plugin is free and MIT-licensed. The app it drives is closed source.** In Thunderegg for
+> macOS, **converting is free and unlimited.** Thunderegg Pro — recording meetings, transcription
+> and the AI write-up — is **$19.95, once**, no subscription and no account. This
+> plugin is the Obsidian half; the Thunderegg app does the converting, and Pro is what you buy.
 > [thunderegg.ai](https://thunderegg.ai)
 
 ## Disclosures
@@ -27,9 +27,9 @@ Stated plainly, in the order Obsidian's developer policies list them.
   `~/Library/Application Support/MarkItDownDroplet/convert.sh`, through Node's `child_process`.
   This is why the plugin is desktop-only and macOS-only.
 - **Files outside your vault.** The plugin reads and writes notes inside your vault. It reads one
-  path outside it, the converter above, and keeps the optional Canvas-publishing device token in
-  the app's support folder rather than in your vault, so the token is never synced or shared with
-  the vault.
+  path outside it, the converter above. It keeps two optional Canvas-sharing files in the app's
+  support folder rather than in your vault: the publish device token and the map-signing key,
+  which is created on your first export. Neither is synced or shared with the vault.
 - **Network use.** The plugin makes **no network requests by default**. The optional Canvas
   publish and fork commands contact a map server only if you enter one in Settings, and only when
   you run them. No public server exists today, so the field ships empty. Separately, if you
@@ -42,12 +42,12 @@ Stated plainly, in the order Obsidian's developer policies list them.
 
 1. **Right-click a file** in the file explorer → *Convert to Markdown (Thunderegg)*.
 2. **Right-click a folder** → *Thunderegg: convert all attachments* (recursive).
-3. **⌘P → `Thunderegg: Convert clipboard`** — copy anything (a web page selection, an email,
+3. **The clipboard ribbon icon, or ⌘P → `Thunderegg: Convert clipboard`** — copy anything (a web page selection, an email,
    a table), run the command, and Thunderegg converts it into a new note called
    `Clipboard <date>.md` and opens it. Nothing to save to disk first.
 
-> The clipboard command is **command-palette only** — there is no ribbon icon and no menu
-> item for it, so it is easy to miss. It is the fastest way to get something you are reading
+> The clipboard command has no right-click menu item, only the ribbon icon and the command
+> palette, so it is easy to miss. It is the fastest way to get something you are reading
 > in a browser into your vault as clean Markdown.
 
 ## Features
@@ -57,7 +57,7 @@ Stated plainly, in the order Obsidian's developer policies list them.
 - **Folder menu:** right-click a folder → *Thunderegg: convert all attachments* (recursive)
 - **Command palette:**
   - `Thunderegg: Convert file` — convert the active attachment
-  - `Thunderegg: Convert clipboard` — paste clipboard content (HTML or text), run it through Thunderegg, and create a new note
+  - `Thunderegg: Convert clipboard` — paste clipboard content (HTML or text), run it through Thunderegg, and create a new note (also on the ribbon)
 - **Status bar:** live indicator showing whether the Thunderegg engine is available (🟢 Ready / 🔴 Unavailable)
 - Output is written next to the source as `report.md` for `report.pdf` (or `report.pdf.md` when that name is taken), with `title/source/type/created/tags` frontmatter.
 - **Recordings become meeting summaries:** drop an audio or video file (mp3, m4a, wav, aiff, aac, flac, opus, mp4, mov, m4v, mkv, webm — Zoom, OBS, Discord and
@@ -122,9 +122,16 @@ so the engine's bond discovery links against *this* vault.
 The Refinery reads from Obsidian's `metadataCache.resolvedLinks` to build the bond graph — no custom file parsing, no background workers.
 
 ### Publish & Community (optional, off by default — and the one feature that CAN upload)
-The plugin can publish an Obsidian **Canvas** as a signed concept map to a server you
-configure (Settings → Publish & Community), and import maps others share via
-`obsidian://distill-fork` links. No server is configured by default, so out of the box the plugin
+The plugin can turn an Obsidian **Canvas** into a concept-map file (`.distill.json`). The
+Publish dialog runs a privacy scan for blocked tags first. **Export to vault** writes the file
+and a provenance note into `Thunderegg Exports/` with no network call, signed with an Ed25519
+key kept on this device. Right-click a `.distill.json` to verify its signature or fork it into
+your vault. Verifying checks integrity only: it proves the file has not changed since it was
+signed by the key in the provenance note that came with it. It does not prove who made the file,
+because anyone can sign with their own key and nothing ties a key to a person.
+
+The same dialog can also publish to a server you configure (Settings → Publish & Community),
+and the plugin can import maps others share via `obsidian://distill-fork` links. No server is configured by default, so out of the box the plugin
 makes no network call at all. Once you set one, this is the only network call **the plugin itself** makes:
 nothing is sent by the plugin unless you explicitly run a Publish command, publishing sends
 only the selected Canvas (after a redaction scan for blocked tags), and the device token is
@@ -169,7 +176,7 @@ The plugin is listed in the official Obsidian directory as `thunderegg`. To ship
 > plugin executes a local helper script; keep that disclosure if you edit copy.
 
 ## Status
-v0.2.12. On top of the v0.1.0
+v0.2.14. On top of the v0.1.0
 conversion features: the Refinery (rock-ladder grades with permanent legacy-name reads),
 audio/video → on-device meeting summaries, `.doc`/`.rtf` support, vault-aware bond
 discovery (`DISTILL_VAULT_PATH`), clipboard conversion, status-bar indicators, and the
