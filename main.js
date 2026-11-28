@@ -1241,7 +1241,7 @@ var ConfirmForkModal = class extends import_obsidian2.Modal {
     contentEl.createEl("h2", { text: "Fork unverified map?" });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `This map's authorship could not be verified: ${this.problem}. Fork it only if you trust where it came from.`
+      text: `This map's signature could not be verified: ${this.problem}. Fork it only if you trust where it came from.`
     });
     new import_obsidian2.Setting(contentEl).addButton((b) => b.setButtonText("Cancel").onClick(() => this.close())).addButton((b) => b.setWarning().setButtonText("Fork anyway (unverified)").onClick(() => {
       this.close();
@@ -1794,7 +1794,7 @@ var _ThundereggPlugin = class _ThundereggPlugin extends import_obsidian3.Plugin 
       }
       const ok = verifyBytes(json, sig.signature, sig.public_key);
       new import_obsidian3.Notice(
-        ok ? `\u2705 Signature valid \u2014 authored by key ${keyFingerprint(sig.public_key)} (${sig.algo}).` : "\u274C Signature INVALID \u2014 the map may have been altered or re-signed.",
+        ok ? `\u2705 Signature valid \u2014 unchanged since it was signed by key ${keyFingerprint(sig.public_key)} (${sig.algo}). This does not show who holds that key.` : "\u274C Signature INVALID \u2014 the map may have been altered or re-signed.",
         ok ? 8e3 : 1e4
       );
     } catch (e) {
@@ -2161,7 +2161,7 @@ var ThundereggSettingTab = class extends import_obsidian3.PluginSettingTab {
     );
     const fp = signingKeyFingerprint();
     new import_obsidian3.Setting(containerEl).setName("Signing key").setDesc(
-      fp ? `Maps are signed with device key ${fp} (Ed25519). The public key travels in each exported map's sidecar so others can verify you authored it.` : "An Ed25519 signing key is created on your first export, stored outside your vault. Its public key travels with each map so others can verify authorship."
+      fp ? `Maps are signed with device key ${fp} (Ed25519). The public key travels in each exported map's sidecar so others can check the map has not been changed since you signed it. It does not prove who you are.` : "An Ed25519 signing key is created on your first export, stored outside your vault. Its public key travels with each map so others can check it has not been changed since it was signed. It does not prove who made it."
     );
     new import_obsidian3.Setting(containerEl).setName("Default visibility").setDesc("Pre-selected visibility for new publishes.").addDropdown((d) => {
       ["private", "followers", "public"].forEach((v) => {

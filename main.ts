@@ -717,7 +717,7 @@ export default class ThundereggPlugin extends Plugin {
       const ok = verifyBytes(json, sig.signature, sig.public_key);
       new Notice(
         ok
-          ? `✅ Signature valid — authored by key ${keyFingerprint(sig.public_key)} (${sig.algo}).`
+          ? `✅ Signature valid — unchanged since it was signed by key ${keyFingerprint(sig.public_key)} (${sig.algo}). This does not show who holds that key.`
           : "❌ Signature INVALID — the map may have been altered or re-signed.",
         ok ? 8000 : 10000,
       );
@@ -1228,8 +1228,8 @@ class ThundereggSettingTab extends PluginSettingTab {
       .setName("Signing key")
       .setDesc(
         fp
-          ? `Maps are signed with device key ${fp} (Ed25519). The public key travels in each exported map's sidecar so others can verify you authored it.`
-          : "An Ed25519 signing key is created on your first export, stored outside your vault. Its public key travels with each map so others can verify authorship.",
+          ? `Maps are signed with device key ${fp} (Ed25519). The public key travels in each exported map's sidecar so others can check the map has not been changed since you signed it. It does not prove who you are.`
+          : "An Ed25519 signing key is created on your first export, stored outside your vault. Its public key travels with each map so others can check it has not been changed since it was signed. It does not prove who made it.",
       );
 
     new Setting(containerEl)
